@@ -83,19 +83,48 @@
   }
   const form = document.querySelector('#ts-enquiry-form');
   if (!form) return;
-  const link = form.querySelector('.ts-enquiry-action a');
-  const updateDraft = () => {
-    const name = form.elements.name.value.trim();
-    const service = form.elements.service.value;
-    const brief = form.elements.brief.value.trim();
-    const body = `Hello TekScaleUp,\n\nI'm interested in ${service}.\n\n${brief || 'My project goals:'}\n\n${name ? 'Name: ' + name : ''}`;
-    link.href = `mailto:contact@tekscaleup.com?subject=${encodeURIComponent('Project enquiry: ' + service)}&body=${encodeURIComponent(body)}`;
+  const submit = form.querySelector('[type="submit"]');
+  const label = submit.querySelector('.tp-btn-black-text');
+  const status = document.querySelector('#ts-enquiry-status');
+  const picker = document.querySelector('#ts-enquiry-service');
+  const error = document.querySelector('#ts-services-error');
+  let sending = false, requestId = crypto.randomUUID(), previousPayload = '';
+  const selected = () => [...form.querySelectorAll('[name="services"]:checked')].map(input => input.value);
+  const updateSelection = () => {
+    const values = selected();
+    picker.querySelector('summary').textContent = values.length ? values.length + (values.length === 1 ? ' service selected' : ' services selected') : 'Select services';
+    if(values.length){error.hidden=true;picker.removeAttribute('aria-invalid');}
+    window.ScrollTrigger?.refresh();
   };
-  form.addEventListener('input', updateDraft);
-  form.addEventListener('change', updateDraft);
-  form.addEventListener('submit', event => {event.preventDefault(); updateDraft(); link.click();});
-  link.addEventListener('click', () => {document.querySelector('#ts-enquiry-status').textContent = 'Your email app will open a draft. Nothing has been sent by this website. If it does not open, email contact@tekscaleup.com directly.';});
-  updateDraft();
+  form.addEventListener('change', updateSelection);
+  picker.addEventListener('toggle', () => window.ScrollTrigger?.refresh());
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if(sending)return;
+    const services = selected();
+    if(!services.length){error.hidden=false;picker.setAttribute('aria-invalid','true');picker.open=true;picker.querySelector('summary').focus();return;}
+    if(!form.reportValidity())return;
+    const data = Object.fromEntries(new FormData(form));
+    delete data.services;
+    data.services=services;
+    const fingerprint=JSON.stringify(data);
+    if(previousPayload && fingerprint!==previousPayload)requestId=crypto.randomUUID();
+    previousPayload=fingerprint;
+    data.requestId=requestId;
+    sending=true;submit.disabled=true;form.setAttribute('aria-busy','true');label.textContent='Sending…';
+    status.dataset.state='pending';status.textContent='Sending your enquiry…';
+    try{
+      const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json','X-Enquiry-Request':'1'},body:JSON.stringify(data),signal:AbortSignal.timeout(20000)});
+      let result;try{result=await response.json()}catch{throw Error('We could not send your enquiry. Please try again or email contact@tekscaleup.com.');}
+      if(!response.ok)throw Error(result.error||'We could not send your enquiry. Please try again.');
+      if(!result.sent)throw Error('We could not confirm your enquiry was sent. Please try again.');
+      status.dataset.state='success';status.textContent='Thank you. Your enquiry has been sent to our team. We will reply to the email address you provided.';
+      form.reset();picker.open=false;updateSelection();requestId=crypto.randomUUID();previousPayload='';
+    }catch(e){
+      status.dataset.state='error';status.textContent=e.name==='TimeoutError'?'The request timed out. Your details are still here. Please try again.':e.message;
+    }finally{sending=false;submit.disabled=false;form.removeAttribute('aria-busy');label.textContent='Send enquiry';window.ScrollTrigger?.refresh();}
+  });
+  updateSelection();
 })();
 /* Scroll-driven mobile stacks; desktop panels remain owned by main.js. */
 (() => {

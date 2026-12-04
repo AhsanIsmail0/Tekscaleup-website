@@ -78,6 +78,27 @@ section[id], [id="projects"], [id="services"] { scroll-margin-top: 100px; }
 .ts-enquiry-form input:focus,.ts-enquiry-form select:focus,.ts-enquiry-form textarea:focus { outline: 2px solid var(--brand-green); outline-offset: 2px; }
 .ts-enquiry-form textarea::placeholder { color: #aeb2ba; }
 .ts-enquiry-note { color: #aeb2ba; font-size: 12px; line-height: 1.6; margin: 18px 0 0; }
+.ts-enquiry-fields { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 0 20px; }
+.ts-enquiry-field-wide { grid-column: 1 / -1; }
+.ts-enquiry-form label,.ts-enquiry-services legend { font-size: 14px; font-weight: 500; }
+.ts-enquiry-form input::placeholder { color: #aeb2ba; opacity: 1; }
+.ts-enquiry-form fieldset { padding: 0; margin: 0 0 24px; border: 0; min-width: 0; }
+.ts-enquiry-services legend { color: #fff; margin-bottom: 10px; float: none; width: auto; }
+.ts-enquiry-services details { border: 1px solid #ffffff35; background: #141619; }
+.ts-enquiry-services summary { cursor: pointer; color: #fff; padding: 14px 16px; font-size: 14px; line-height: 1.5; }
+.ts-enquiry-services summary:focus-visible { outline: 2px solid var(--brand-green); outline-offset: 2px; }
+.ts-enquiry-service-options { padding: 0 16px 8px; }
+.ts-enquiry-service-options label { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; cursor: pointer; }
+.ts-enquiry-service-options input { appearance: auto; flex: 0 0 18px; width: 18px; height: 18px; padding: 0; margin: 0; accent-color: var(--brand-green); }
+.ts-enquiry-service-options label span { color: #fff; }
+.ts-enquiry-services small { display: block; margin-top: 8px; color: #aeb2ba; font-size: 12px; }
+.ts-enquiry-form .ts-field-error,.ts-enquiry-note[data-state="error"] { color: #ffb2b2; font-size: 13px; }
+.ts-enquiry-note[data-state="success"] { color: var(--brand-green); font-size: 14px; }
+.ts-enquiry-action button { border: 0; cursor: pointer; font-family: inherit; background: transparent; padding: 0; }
+.ts-enquiry-action button:focus-visible { outline: 2px solid var(--brand-green); outline-offset: 6px; border-radius: 30px; }
+.ts-enquiry-action button:disabled { opacity: .65; cursor: wait; }
+.ts-enquiry-form .ts-enquiry-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media(max-width:575px) { .ts-enquiry-fields { grid-template-columns: minmax(0,1fr); } .ts-enquiry-services summary { font-size: 16px; } }
 @media(max-width: 991px) { .ts-enquiry-layout { grid-template-columns: 1fr; gap: 38px; } .ts-enquiry { padding: 65px 0; } }
 @media(prefers-reduced-motion: reduce) { .ts-assembly-piece { opacity: 1 !important; transform: none !important; } }
 .ts-hero-canada { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }

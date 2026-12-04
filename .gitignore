@@ -46,3 +46,4 @@ Thumbs.db
 !/tmp/cms_validation.test.mjs
 !/tmp/build_dashboard.py
 !/tmp/layout_preview.py
+!/tmp/enquiry_validation.test.mjs

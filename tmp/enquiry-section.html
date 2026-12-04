@@ -7,15 +7,20 @@
         <p>A new product, a clearer digital experience, or better systems behind the scenes. Tell us where you are and where you want to go.</p>
         <a class="ts-email-direct" href="mailto:contact@tekscaleup.com">contact@tekscaleup.com ↗</a>
       </div>
-      <form id="ts-enquiry-form" class="ts-enquiry-form">
-        <label for="ts-enquiry-name">Your name <span>(optional)</span></label>
-        <input id="ts-enquiry-name" name="name" autocomplete="name" maxlength="120">
-        <label for="ts-enquiry-service">What can we help with?</label>
-        <select id="ts-enquiry-service" name="service"><option>Startup &amp; Scaleup Services</option><option>AI &amp; Connected Technology</option><option>Cloud &amp; IT Services</option><option>Design &amp; Branding</option><option>A combination of services</option></select>
-        <label for="ts-enquiry-brief">Tell us about your project</label>
-        <textarea id="ts-enquiry-brief" name="brief" rows="3" maxlength="3000" placeholder="Your goal, current challenge, and any timeline or budget you have in mind."></textarea>
+      <form id="ts-enquiry-form" class="ts-enquiry-form" action="/api/enquiry" method="post">
+        <div class="ts-enquiry-fields">
+          <div><label for="ts-enquiry-name">Full Name <span aria-hidden="true">*</span></label><input id="ts-enquiry-name" name="name" autocomplete="name" maxlength="120" required></div>
+          <div><label for="ts-enquiry-email">Email <span aria-hidden="true">*</span></label><input id="ts-enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div><label for="ts-enquiry-phone">Phone Number <span aria-hidden="true">*</span></label><input id="ts-enquiry-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" minlength="7" placeholder="Include country code" required></div>
+          <div><label for="ts-enquiry-company">Company Name <span aria-hidden="true">*</span></label><input id="ts-enquiry-company" name="company" autocomplete="organization" maxlength="160" required></div>
+          <div class="ts-enquiry-field-wide"><label for="ts-enquiry-url">Company URL <span>(optional)</span></label><input id="ts-enquiry-url" name="companyUrl" type="url" autocomplete="url" maxlength="500" placeholder="https://yourcompany.com"></div>
+          <div class="ts-enquiry-field-wide"><label for="ts-enquiry-region">Region <span aria-hidden="true">*</span></label><select id="ts-enquiry-region" name="region" required><option value="" disabled selected>Select Region</option><option>Canada</option><option>United States</option><option>Pakistan</option><option>Japan</option><option>United Kingdom</option><option>Europe</option><option>Middle East</option><option>Asia Pacific</option><option>Africa</option><option>Latin America &amp; Caribbean</option><option>Other</option></select></div>
+        </div>
+        <fieldset class="ts-enquiry-services" aria-describedby="ts-services-help ts-services-error"><legend>Services you are looking for <span aria-hidden="true">*</span></legend><details id="ts-enquiry-service"><summary>Select services</summary><div class="ts-enquiry-service-options"><label><input type="checkbox" name="services" value="Startup &amp; Scaleup Services"><span>Startup &amp; Scaleup Services</span></label><label><input type="checkbox" name="services" value="AI &amp; Connected Technology"><span>AI &amp; Connected Technology</span></label><label><input type="checkbox" name="services" value="Cloud &amp; IT Services"><span>Cloud &amp; IT Services</span></label><label><input type="checkbox" name="services" value="Design &amp; Branding"><span>Design &amp; Branding</span></label></div></details><small id="ts-services-help">Select one or more services.</small><p id="ts-services-error" class="ts-field-error" hidden>Please select at least one service.</p></fieldset>
+        <div class="ts-enquiry-trap" aria-hidden="true"><label for="ts-enquiry-fax">Leave this field empty</label><input id="ts-enquiry-fax" name="fax" tabindex="-1" autocomplete="off"></div>
         <div class="ts-enquiry-action"></div>
-        <p class="ts-enquiry-note" id="ts-enquiry-status" role="status">Opens a draft in your email app. Review and send it there. You can also email us directly.</p>
+        <p class="ts-enquiry-note" id="ts-enquiry-status" role="status" aria-live="polite">Your enquiry goes directly to our team. Fields marked * are required.</p>
+        <noscript><p class="ts-enquiry-note">Please enable JavaScript to send this form, or email contact@tekscaleup.com.</p></noscript>
       </form>
     </div>
   </div>

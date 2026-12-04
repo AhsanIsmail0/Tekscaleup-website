@@ -20,14 +20,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <!-- spacing.css and main.css are template-specific stylesheets, no public CDN equivalent exists -->
-    <link rel="stylesheet" href="assets/css/spacing.css?v=layout-20261014-1">
+    <link rel="stylesheet" href="assets/css/spacing.css?v=enquiry-20261204-1">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/atropos/2.0.2/atropos.min.css">
-    <link rel="stylesheet" href="assets/css/main.min.css?v=layout-20261014-1">
-    <link rel="stylesheet" href="assets/css/brand.css?v=layout-20261014-1">
+    <link rel="stylesheet" href="assets/css/main.min.css?v=enquiry-20261204-1">
+    <link rel="stylesheet" href="assets/css/brand.css?v=enquiry-20261204-1">
     <!-- CSS here -->
     <!-- CSS here -->
 
-<link rel="preload" href="assets/fonts/poppins-latin-400.woff2" as="font" type="font/woff2" crossorigin="anonymous"><meta property="og:type" content="website"><meta property="og:title" content="Cloud &amp; IT Services | TekScaleUp"><meta property="og:description" content="Connect infrastructure, delivery workflows and security requirements with the systems your business relies on."><meta property="og:image" content="https://tekscaleup.com/assets/img/brand/social-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TekScaleUp. Technology, design and AI. Pakistan, Canada and Japan."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tekscaleup.com/assets/img/brand/social-share.png"><link rel="stylesheet" href="assets/css/template-content.css?v=layout-20261014-1"><link rel="stylesheet" href="assets/css/cinematic-globe.css?v=layout-20261014-1"><link rel="stylesheet" href="assets/css/navigation.css?v=layout-20261014-1"><link rel="stylesheet" href="assets/css/software-detail.css?v=layout-20261014-1"><link rel="canonical" href="https://tekscaleup.com/cloud-it-services.html"><link rel="stylesheet" href="assets/css/cms-public.css?v=layout-20261014-1"></head>
+<link rel="preload" href="assets/fonts/poppins-latin-400.woff2" as="font" type="font/woff2" crossorigin="anonymous"><meta property="og:type" content="website"><meta property="og:title" content="Cloud &amp; IT Services | TekScaleUp"><meta property="og:description" content="Connect infrastructure, delivery workflows and security requirements with the systems your business relies on."><meta property="og:image" content="https://tekscaleup.com/assets/img/brand/social-share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="TekScaleUp. Technology, design and AI. Pakistan, Canada and Japan."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tekscaleup.com/assets/img/brand/social-share.png"><link rel="stylesheet" href="assets/css/template-content.css?v=enquiry-20261204-1"><link rel="stylesheet" href="assets/css/cinematic-globe.css?v=enquiry-20261204-1"><link rel="stylesheet" href="assets/css/navigation.css?v=enquiry-20261204-1"><link rel="stylesheet" href="assets/css/software-detail.css?v=enquiry-20261204-1"><link rel="canonical" href="https://tekscaleup.com/cloud-it-services.html"><link rel="stylesheet" href="assets/css/cms-public.css?v=enquiry-20261204-1"></head>
 
 <body class="tp-magic-cursor ts-software-detail" id="top" data-service="Cloud &amp; IT Services">
 
@@ -323,14 +323,18 @@
         <p>A new product, a clearer digital experience, or better systems behind the scenes. Tell us where you are and where you want to go.</p>
         <a class="ts-email-direct" href="mailto:contact@tekscaleup.com">contact@tekscaleup.com ↗</a>
       </div>
-      <form id="ts-enquiry-form" class="ts-enquiry-form">
-        <label for="ts-enquiry-name">Your name <span>(optional)</span></label>
-        <input id="ts-enquiry-name" name="name" autocomplete="name" maxlength="120">
-        <label for="ts-enquiry-service">What can we help with?</label>
-        <select id="ts-enquiry-service" name="service"><option>Startup &amp; Scaleup Services</option><option>AI &amp; Connected Technology</option><option>Cloud &amp; IT Services</option><option>Design &amp; Branding</option><option>A combination of services</option></select>
-        <label for="ts-enquiry-brief">Tell us about your project</label>
-        <textarea id="ts-enquiry-brief" name="brief" rows="3" maxlength="3000" placeholder="Your goal, current challenge, and any timeline or budget you have in mind."></textarea>
-        <div class="ts-enquiry-action"><a href="mailto:contact@tekscaleup.com?subject=Project%20enquiry" class="tp-btn-black btn-red-bg">
+      <form id="ts-enquiry-form" class="ts-enquiry-form" action="/api/enquiry" method="post">
+        <div class="ts-enquiry-fields">
+          <div><label for="ts-enquiry-name">Full Name <span aria-hidden="true">*</span></label><input id="ts-enquiry-name" name="name" autocomplete="name" maxlength="120" required></div>
+          <div><label for="ts-enquiry-email">Email <span aria-hidden="true">*</span></label><input id="ts-enquiry-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div><label for="ts-enquiry-phone">Phone Number <span aria-hidden="true">*</span></label><input id="ts-enquiry-phone" name="phone" type="tel" autocomplete="tel" maxlength="40" minlength="7" placeholder="Include country code" required></div>
+          <div><label for="ts-enquiry-company">Company Name <span aria-hidden="true">*</span></label><input id="ts-enquiry-company" name="company" autocomplete="organization" maxlength="160" required></div>
+          <div class="ts-enquiry-field-wide"><label for="ts-enquiry-url">Company URL <span>(optional)</span></label><input id="ts-enquiry-url" name="companyUrl" type="url" autocomplete="url" maxlength="500" placeholder="https://yourcompany.com"></div>
+          <div class="ts-enquiry-field-wide"><label for="ts-enquiry-region">Region <span aria-hidden="true">*</span></label><select id="ts-enquiry-region" name="region" required><option value="" disabled selected>Select Region</option><option>Canada</option><option>United States</option><option>Pakistan</option><option>Japan</option><option>United Kingdom</option><option>Europe</option><option>Middle East</option><option>Asia Pacific</option><option>Africa</option><option>Latin America &amp; Caribbean</option><option>Other</option></select></div>
+        </div>
+        <fieldset class="ts-enquiry-services" aria-describedby="ts-services-help ts-services-error"><legend>Services you are looking for <span aria-hidden="true">*</span></legend><details id="ts-enquiry-service"><summary>Select services</summary><div class="ts-enquiry-service-options"><label><input type="checkbox" name="services" value="Startup &amp; Scaleup Services"><span>Startup &amp; Scaleup Services</span></label><label><input type="checkbox" name="services" value="AI &amp; Connected Technology"><span>AI &amp; Connected Technology</span></label><label><input type="checkbox" name="services" value="Cloud &amp; IT Services"><span>Cloud &amp; IT Services</span></label><label><input type="checkbox" name="services" value="Design &amp; Branding"><span>Design &amp; Branding</span></label></div></details><small id="ts-services-help">Select one or more services.</small><p id="ts-services-error" class="ts-field-error" hidden>Please select at least one service.</p></fieldset>
+        <div class="ts-enquiry-trap" aria-hidden="true"><label for="ts-enquiry-fax">Leave this field empty</label><input id="ts-enquiry-fax" name="fax" tabindex="-1" autocomplete="off"></div>
+        <div class="ts-enquiry-action"><button class="tp-btn-black btn-red-bg" type="submit" id="ts-enquiry-submit">
                                 <span class="tp-btn-black-filter-blur">
                                     <svg width="0" height="0">
                                         <defs>
@@ -344,16 +348,17 @@
                                     </svg>
                                 </span>
                                 <span class="tp-btn-black-filter d-inline-flex align-items-center" style="filter: url(#enquiryButtonFilter)">
-                                    <span class="tp-btn-black-text">Email your brief</span>
+                                    <span class="tp-btn-black-text">Send enquiry</span>
                                     <span class="tp-btn-black-circle">
                                         <svg width="10" height="10" viewbox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M1 9L9 1M9 1H1M9 1V9" stroke="currentcolor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
                                         </svg>
                                     </span>
                                 </span>
-                            </a>
+                            </button>
                         </div>
-        <p class="ts-enquiry-note" id="ts-enquiry-status" role="status">Opens a draft in your email app. Review and send it there. You can also email us directly.</p>
+        <p class="ts-enquiry-note" id="ts-enquiry-status" role="status" aria-live="polite">Your enquiry goes directly to our team. Fields marked * are required.</p>
+        <noscript><p class="ts-enquiry-note">Please enable JavaScript to send this form, or email contact@tekscaleup.com.</p></noscript>
       </form>
     </div>
   </div>
@@ -425,7 +430,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
-    <script src="assets/js/plugin.js?v=layout-20261014-1"></script>
+    <script src="assets/js/plugin.js?v=enquiry-20261204-1"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.8/ScrollMagic.min.js"></script>
@@ -437,17 +442,17 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/4.1.4/imagesloaded.pkgd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/Observer.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/splitting/1.0.6/splitting.min.js"></script>
-    <script src="assets/js/webgl.js?v=layout-20261014-1"></script>
+    <script src="assets/js/webgl.js?v=enquiry-20261204-1"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/atropos/2.0.2/atropos.min.js"></script>
-    <script src="assets/js/slider-active.js?v=layout-20261014-1"></script>
-    <script src="assets/js/main.js?v=layout-20261014-1"></script>
-    <script src="assets/js/tp-cursor.js?v=layout-20261014-1"></script>
-    <script src="assets/js/portfolio-slider-1.js?v=layout-20261014-1"></script>
+    <script src="assets/js/slider-active.js?v=enquiry-20261204-1"></script>
+    <script src="assets/js/main.js?v=enquiry-20261204-1"></script>
+    <script src="assets/js/tp-cursor.js?v=enquiry-20261204-1"></script>
+    <script src="assets/js/portfolio-slider-1.js?v=enquiry-20261204-1"></script>
 
 
     <!-- JS here -->
     <!-- JS here -->
 
-<script src="assets/js/template-content.js?v=layout-20261014-1"></script><script src="assets/js/d3-array.min.js?v=layout-20261014-1"></script><script src="assets/js/d3-geo.min.js?v=layout-20261014-1"></script><script src="assets/js/global-map.js?v=layout-20261014-1"></script><script src="assets/js/navigation.js?v=layout-20261014-1"></script><script src="assets/js/software-detail.js?v=layout-20261014-1"></script><script src="assets/js/cms-public.js?v=layout-20261014-1"></script></body>
+<script src="assets/js/template-content.js?v=enquiry-20261204-1"></script><script src="assets/js/d3-array.min.js?v=enquiry-20261204-1"></script><script src="assets/js/d3-geo.min.js?v=enquiry-20261204-1"></script><script src="assets/js/global-map.js?v=enquiry-20261204-1"></script><script src="assets/js/navigation.js?v=enquiry-20261204-1"></script><script src="assets/js/software-detail.js?v=enquiry-20261204-1"></script><script src="assets/js/cms-public.js?v=enquiry-20261204-1"></script></body>
 
 </html>

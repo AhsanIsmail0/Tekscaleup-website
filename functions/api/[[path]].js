@@ -1,10 +1,12 @@
 import {identity,validate,imageExtension} from '../lib/cms.js';
 import {login,logout,loginStatus} from '../lib/password-auth.js';
+import {handleEnquiry} from '../lib/enquiry.js';
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const item=row=>({...JSON.parse(row.payload),id:row.id,version:row.version,updatedAt:row.updated_at});
 export async function onRequest({request,env}){
  const url=new URL(request.url),path=url.pathname.replace(/^\/api\/?/,'');
  try{
+  if(path==='enquiry')return await handleEnquiry(request,env);
   if(path==='session'&&request.method==='POST'&&!env.ACCESS_TEAM_DOMAIN&&!env.ACCESS_AUD)return await login(request,env);
   if(path==='session'&&request.method==='DELETE')return logout(request);
   if(path.startsWith('media/')&&request.method==='GET'){if(!env.MEDIA)return json({error:'Media storage unavailable.'},503);const key=path.slice(6);if(!/^[a-f0-9-]+\.(png|jpg|webp)$/.test(key))return json({error:'Not found'},404);const object=await env.MEDIA.get(key);if(!object)return json({error:'Not found'},404);return new Response(object.body,{headers:{'Content-Type':object.httpMetadata?.contentType||'application/octet-stream','X-Content-Type-Options':'nosniff','Cache-Control':'public,max-age=86400'}});}

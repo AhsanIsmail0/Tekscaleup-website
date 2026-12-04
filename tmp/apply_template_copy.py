@@ -259,11 +259,14 @@ footer = section('tp-footer-area', 'footer')
 enquiry = html.fromstring((ROOT/'tmp/enquiry-section.html').read_text(encoding='utf-8'))
 footer.getparent().insert(footer.getparent().index(footer), enquiry)
 enquiry_button = deepcopy(button)
-enquiry_button.set('href', 'mailto:contact@tekscaleup.com?subject=Project%20enquiry')
+enquiry_button.tag = 'button'
+enquiry_button.attrib.pop('href', None)
+enquiry_button.set('type', 'submit')
+enquiry_button.set('id', 'ts-enquiry-submit')
 for node in enquiry_button.iter():
     for attr,value in list(node.attrib.items()):
         if 'heroButtonFilter' in value: node.set(attr,value.replace('heroButtonFilter','enquiryButtonFilter'))
-text(cls('tp-btn-black-text',enquiry_button)[0], 'Email your brief')
+text(cls('tp-btn-black-text',enquiry_button)[0], 'Send enquiry')
 cls('ts-enquiry-action',enquiry)[0].append(enquiry_button)
 content(cls('tp-footer-widget-title')[0], 'Your technology<br> &amp; design partner.')
 content(cls('tp-footer-widget-menu')[0].xpath('./ul')[0], ''.join(f'<li><a href="#{anchor}">{label}</a></li>' for anchor,label in [('about','About'),('services','Services'),('projects','Projects'),('process','Our Process'),('global-presence','Our Locations'),('people','The People'),('contact','Contact')]))
