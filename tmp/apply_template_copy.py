@@ -70,9 +70,9 @@ hero_row.set('class', 'row align-items-center ts-hero-row')
 left, right = list(hero_row)
 left.set('class', 'col-xl-7')
 right.set('class', 'col-xl-5')
-content(hero, '<span class="ts-hero-line">Your technology team.</span><span class="ts-hero-line">Your design team.</span><span class="ts-hero-line ts-hero-partner">One partner.</span>')
-hero.set('aria-label', 'Your technology team. Your design team. One partner.')
-left.append(html.fromstring('<div class="ts-hero-summary tp_text_anim"><p>From customer-facing websites to the systems behind them, we bring development, cloud infrastructure and design into one working relationship.</p></div>'))
+content(hero, '<span class="ts-hero-line">Take Your Startups,</span><span class="ts-hero-line">Scale-ups, SMEs To</span><span class="ts-hero-line">The New Heights Using</span><span class="ts-hero-line ts-hero-partner">TekScaleUp Solutions.</span>')
+hero.set('aria-label', 'Take Your Startups, Scale-ups, SMEs To The New Heights Using TekScaleUp Solutions.')
+left.append(html.fromstring('<div class="ts-hero-summary tp_text_anim"><p>TekScaleUp Assist Global Businesses Build, Improve, And Scale Web, Mobile, And SaaS Products With Smart Engineering, Practical AI Integration, And Long-term Technical Support.</p></div>'))
 button = deepcopy(cls('tp-btn-black')[0])
 for node in button.iter():
     for attr, value in list(node.attrib.items()):
