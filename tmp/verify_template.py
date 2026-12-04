@@ -13,7 +13,7 @@ assert len(page.xpath('//*[@data-roadmap-node]')) == 6
 assert nodes(page,'ts-roadmap-progress')
 assert len(nodes(html.parse(str(root/'software-development.html')),'tp-work-item')) == 4
 for name in ['tp-btn-black','tp-btn-black-filter','tp-btn-black-circle']:
-    assert len(nodes(page,name)) == len(nodes(original,name)) + 5, name
+    assert len(nodes(page,name)) == len(nodes(original,name)) + 6, name
 for ident in ['smooth-wrapper','smooth-content','magic-cursor']:
     assert page.xpath(f'//*[@id="{ident}"]'), ident
 for name in ['plugin.js','main.js','slider-active.js','tp-cursor.js','webgl.js','portfolio-slider-1.js']:

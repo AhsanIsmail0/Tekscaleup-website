@@ -1,4 +1,7 @@
 /* Content integration only. The original main.css owns the layout and buttons. */
+.ts-mobile-booking { margin-top: 24px; }
+.ts-mobile-booking .tp-btn-black-text { min-height: 44px; }
+.tp-offcanvas-contact ul li { color: #bfc2c9; }
 /* Intrinsic width/height reserve a ratio; CSS must scale both dimensions together. */
 img { height: auto; }
 #services .tp-service-thumb { overflow: hidden; }
