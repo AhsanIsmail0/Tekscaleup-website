@@ -9,6 +9,13 @@ def build(ROOT):
   url='https://tekscaleup.com/'+('' if p.name in ['index.html','index_4.html'] else p.name)
   if canonical:canonical[0].set('href',url)
   else:head.append(etree.Element('link',rel='canonical',href=url))
+  # Apply after page builders clone the shared button for other calls to action.
+  for booking in doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," tp-header-btn-box ")]/a'):
+   booking.set('href','https://calendly.com/arsamjaved/30min')
+   booking.set('target','_blank')
+   booking.set('rel','noopener noreferrer')
+   booking.set('aria-label','Book a Call (opens in a new tab)')
+   for label in booking.xpath('.//*[contains(concat(" ",normalize-space(@class)," ")," tp-btn-black-text ")]'):label.text='Book a Call'
   for node in doc.xpath('//link[@href] | //script[@src]'):
    attr='src' if node.tag=='script' else 'href'
    value=node.get(attr)
